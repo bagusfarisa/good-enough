@@ -21,8 +21,8 @@ Generate the minimum viable artifact so the human can review it without being ov
 
 ## Pick the simplest structure that works
 
-- **Documents.** Organize by the reader's questions or actions. Use lists for steps and tables for comparisons. Keep evidence beside the claim it supports, and move lookup detail to an appendix.
-- **Spreadsheets.** Use one main table per dataset with consistent columns and a clear row meaning. Make editable inputs and calculated results easy to tell apart, and use readable native formulas for values that must update. Add a tab, pivot, dashboard, or automation only when it serves a distinct task the table or a simple summary handles poorly.
+- **Documents.** Organize by the reader's questions or actions. Make it easy to scan: use clear section headings, short paragraphs, and selective bolding for key decisions, owners, deadlines, and stop conditions. Use lists for steps and tables for comparisons. Keep evidence beside the claim it supports, and move lookup detail to an appendix.
+- **Spreadsheets.** Use one main table per dataset with consistent columns and a clear row meaning. Make editable inputs and calculated results easy to tell apart, and use readable native formulas for values that must update. Flow calculations top-to-bottom with subtotals and totals below their components; if a long sheet needs a headline result at the top, place it in a separate summary block that links to the total. Add a tab, pivot, dashboard, or automation only when it serves a distinct task the table or a simple summary handles poorly.
 - **Presentations.** Give the main takeaway before the evidence. Put one takeaway per slide and state it in the title when supported. Use the simplest legible layout—charts for patterns, tables for exact comparisons—while keeping the context and evidence needed to decide.
 
 ## Decision briefs, impact analyses, and SOPs
@@ -39,4 +39,4 @@ Ensure a reviewer can explain a key result from the labeled values and calculati
 
 ## Finish the job
 
-Try the reader's main task in the final artifact without relying on the original (find the decision and its evidence, update a representative input and check dependent results, or follow the slides in order). Verify material claims and calculations, and stop once the artifact is complete and usable. Unless asked to return only the artifact, end your reply (outside the artifact) with 1–2 lines noting only material omissions, unchecked items, or assumptions that affect use—do not list cut noise or filler.
+Try the reader's main task in the final artifact without relying on the original (find the decision and its evidence, update a representative input and check dependent results, or follow the slides in order). Verify material claims and calculations, and stop once the artifact is complete and usable. Unless asked to return only the artifact, end your reply (outside the artifact) with 1–2 lines noting material omissions, unchecked items, assumptions that affect use, or what to expand next on vague requests—skip cut noise and filler.
