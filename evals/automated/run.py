@@ -69,9 +69,12 @@ def cli(prompt, model, response_schema=None, *, reasoning_effort='low'):
 def generate(output, revision, *, cases=CASES, baseline_revision=None,
              generator=GENERATOR, repeats=REPEATS, reasoning_effort='low'):
     revisions = dict(zip(VARIANTS, (baseline_revision, revision)))
-    skills = {variant: subprocess.check_output(['git', '-C', str(REPO), 'show',
-                                                f'{rev}:skills/good-enough/SKILL.md'], text=True)
-              for variant, rev in revisions.items() if rev}
+    skills = {
+        variant: (REPO / 'skills' / 'good-enough' / 'SKILL.md').read_text() if rev == 'WORKTREE'
+        else subprocess.check_output(['git', '-C', str(REPO), 'show',
+                                      f'{rev}:skills/good-enough/SKILL.md'], text=True)
+        for variant, rev in revisions.items() if rev
+    }
     jobs = [(case, repeat, variant) for repeat in range(1, repeats + 1)
             for case in cases for variant in VARIANTS]
     random.Random(212).shuffle(jobs)
@@ -269,10 +272,12 @@ def main():
         parser.error('--cases must contain at least one case')
     output = args.out.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    revision = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', args.revision], text=True).strip()
+    revision = 'WORKTREE' if args.revision == 'WORKTREE' else subprocess.check_output(
+        ['git', '-C', str(REPO), 'rev-parse', args.revision], text=True).strip()
     baseline_revision = None
     if args.baseline_revision:
-        baseline_revision = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', args.baseline_revision], text=True).strip()
+        baseline_revision = 'WORKTREE' if args.baseline_revision == 'WORKTREE' else subprocess.check_output(
+            ['git', '-C', str(REPO), 'rev-parse', args.baseline_revision], text=True).strip()
     manifest = output / 'run.json'
     run = {'skill_commit': revision, 'generator': args.generator, 'judge': args.judge,
            'reasoning_effort': args.reasoning_effort, 'repeats': args.repeats}

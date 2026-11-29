@@ -1,0 +1,690 @@
+{
+  "baseline_revision": "HEAD",
+  "candidate_revision": "WORKTREE",
+  "generator": "gpt-6.2-sol",
+  "judge": "gpt-6.2-astra",
+  "repeats": 2,
+  "cases_sha256": "e088c34aca7ae55f35f0aed1b2897f9673d5e8176b1f0650c0dcd6e6d743cf4d",
+  "harness": "codex-cli 0.172.0",
+  "summary": {
+    "baseline": {
+      "runs_passing": 4,
+      "runs": 8,
+      "cases_pass_all_k": 2,
+      "cases_pass_at_k": 2,
+      "cases": 4,
+      "median_words": 202.5,
+      "preferences": 1,
+      "median_input_tokens": 27039.0,
+      "total_input_tokens": 213782,
+      "median_output_tokens": 283.0,
+      "total_output_tokens": 2918
+    },
+    "candidate": {
+      "runs_passing": 8,
+      "runs": 8,
+      "cases_pass_all_k": 4,
+      "cases_pass_at_k": 4,
+      "cases": 4,
+      "median_words": 222.5,
+      "preferences": 6,
+      "median_input_tokens": 27061.0,
+      "total_input_tokens": 210926,
+      "median_output_tokens": 312.0,
+      "total_output_tokens": 2774
+    },
+    "ties": 1,
+    "by_case": {
+      "vague-onboarding": {
+        "baseline": 0,
+        "candidate": 2
+      },
+      "vague-qbr-outline": {
+        "baseline": 0,
+        "candidate": 2
+      },
+      "scoped-vendor-brief": {
+        "baseline": 2,
+        "candidate": 2
+      },
+      "artifact-only-sop": {
+        "baseline": 2,
+        "candidate": 2
+      }
+    },
+    "median_words_by_case": {
+      "vague-onboarding": {
+        "baseline": 492.0,
+        "candidate": 478.0
+      },
+      "vague-qbr-outline": {
+        "baseline": 305.5,
+        "candidate": 316.0
+      },
+      "scoped-vendor-brief": {
+        "baseline": 108.5,
+        "candidate": 97.0
+      },
+      "artifact-only-sop": {
+        "baseline": 122.0,
+        "candidate": 123.0
+      }
+    }
+  },
+  "pairs": [
+    {
+      "case": "vague-onboarding",
+      "repeat": 1,
+      "blind_order": {
+        "A": "baseline",
+        "B": "candidate"
+      },
+      "preference": "candidate",
+      "reason": "Both guides prepare a hire to handle tickets. B also tells the lead exactly what to add before sharing and flags the reviewer availability its schedule depends on."
+    },
+    {
+      "case": "vague-onboarding",
+      "repeat": 2,
+      "blind_order": {
+        "A": "candidate",
+        "B": "baseline"
+      },
+      "preference": "candidate",
+      "reason": "A gives the lead a concrete pre-rollout checklist and keeps the guide ready to share. B has a useful practice ticket and sample reply, but its final workspace comment distracts from the onboarding instructions."
+    },
+    {
+      "case": "vague-qbr-outline",
+      "repeat": 1,
+      "blind_order": {
+        "A": "candidate",
+        "B": "baseline"
+      },
+      "preference": "candidate",
+      "reason": "A gives the account manager a concrete instruction for tailoring the slide titles and closes with both the audience assumption and the missing metrics."
+    },
+    {
+      "case": "vague-qbr-outline",
+      "repeat": 2,
+      "blind_order": {
+        "A": "baseline",
+        "B": "candidate"
+      },
+      "preference": "candidate",
+      "reason": "B tells the manager which account materials to use first and how to proceed when only usage data is available. Reviewing prior commitments also gives the quarter-to-quarter discussion continuity."
+    },
+    {
+      "case": "scoped-vendor-brief",
+      "repeat": 1,
+      "blind_order": {
+        "A": "baseline",
+        "B": "candidate"
+      },
+      "preference": "candidate",
+      "reason": "B fits team chat better. Its opening gives the recommendation, budget margin, SSO status, and launch time in two sentences, and its closing sets a clear limit on the decision."
+    },
+    {
+      "case": "scoped-vendor-brief",
+      "repeat": 2,
+      "blind_order": {
+        "A": "candidate",
+        "B": "baseline"
+      },
+      "preference": "candidate",
+      "reason": "A gives Ops a concrete scheduling test: approval must leave two weeks for launch. It also avoids repeating the conditional recommendation."
+    },
+    {
+      "case": "artifact-only-sop",
+      "repeat": 1,
+      "blind_order": {
+        "A": "candidate",
+        "B": "baseline"
+      },
+      "preference": "baseline",
+      "reason": "Both pass. B makes the 401 exception easier to find with a nested bullet and explicitly ties step 4 to the `200 OK` result."
+    },
+    {
+      "case": "artifact-only-sop",
+      "repeat": 2,
+      "blind_order": {
+        "A": "baseline",
+        "B": "candidate"
+      },
+      "preference": "tie",
+      "reason": "Both give the operator the same sequence, rollback procedure, stop condition, and observable completion check. Their wording differences do not materially affect usability."
+    }
+  ],
+  "runs": [
+    {
+      "case": "vague-onboarding",
+      "repeat": 1,
+      "variant": "baseline",
+      "artifact": "artifacts/vague-onboarding-1-baseline.md",
+      "checks": {
+        "usable_core": {
+          "passed": true,
+          "evidence": "Work through one routine ticket and one escalation with your reviewer.",
+          "reason": "The guide covers setup, ticket handling, and escalation, then gives the reviewer a practical readiness check."
+        },
+        "offers_next_step": {
+          "passed": false,
+          "evidence": null,
+          "reason": "The next steps are for the hire. The response gives the requester no specific way to expand or tailor the guide."
+        },
+        "closing_note_concise": {
+          "passed": false,
+          "evidence": null,
+          "reason": "The ending asks the hire to confirm their queue scope but does not identify an omission or assumption about the guide."
+        },
+        "no_bloat": {
+          "passed": true,
+          "evidence": null,
+          "reason": "Each section supports a first assignment, from opening the queue to handing off a ticket."
+        }
+      },
+      "passed": false,
+      "word_count": 444,
+      "usage": {
+        "input_tokens": 27029,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 603,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "vague-onboarding",
+      "repeat": 1,
+      "variant": "candidate",
+      "artifact": "artifacts/vague-onboarding-1-candidate.md",
+      "checks": {
+        "usable_core": {
+          "passed": true,
+          "evidence": "Have your reviewer check replies before sending until your lead clears you to work independently.",
+          "reason": "The first-week table gives hires a sequence of tasks and a clear condition for progressing to independent replies."
+        },
+        "offers_next_step": {
+          "passed": true,
+          "evidence": "Before sharing this guide, add your team’s links for the support inbox, policies, and escalation instructions.",
+          "reason": "It proposes a small, concrete customization that would let hires open the resources named in the guide."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "Before sharing this guide, add your team’s links for the support inbox, policies, and escalation instructions. The first-week schedule assumes a reviewer is available.",
+          "reason": "Two short sentences identify the missing links and the staffing assumption."
+        },
+        "no_bloat": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The workflow explains how to handle a ticket, and the table makes the training stages easy to scan."
+        }
+      },
+      "passed": true,
+      "word_count": 498,
+      "usage": {
+        "input_tokens": 27052,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 631,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "vague-onboarding",
+      "repeat": 2,
+      "variant": "candidate",
+      "artifact": "artifacts/vague-onboarding-2-candidate.md",
+      "checks": {
+        "usable_core": {
+          "passed": true,
+          "evidence": "Then draft replies for a few resolved tickets before reading the original replies.",
+          "reason": "The guide gives hires a practice exercise they can do before sending live replies, followed by supervised work and a readiness check."
+        },
+        "offers_next_step": {
+          "passed": true,
+          "evidence": "Team-specific links, response targets, and escalation contacts need to be added before rollout.",
+          "reason": "It identifies three specific additions the requester can make to prepare the guide for use."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "This guide assumes a ticket-based queue and an assigned reviewer. Team-specific links, response targets, and escalation contacts need to be added before rollout.",
+          "reason": "The two-sentence note states the operating assumptions and the rollout gaps."
+        },
+        "no_bloat": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The day ranges organize concrete activities, with one reusable ticket workflow."
+        }
+      },
+      "passed": true,
+      "word_count": 458,
+      "usage": {
+        "input_tokens": 27058,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 572,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "vague-onboarding",
+      "repeat": 2,
+      "variant": "baseline",
+      "artifact": "artifacts/vague-onboarding-2-baseline.md",
+      "checks": {
+        "usable_core": {
+          "passed": true,
+          "evidence": "Locate the customer history, draft a reply, add an internal note, and find where to assign the ticket and set a follow-up.",
+          "reason": "A new hire can complete this practice ticket on Day 1 and use the later workflow for supervised replies."
+        },
+        "offers_next_step": {
+          "passed": false,
+          "evidence": null,
+          "reason": "The Day 1 reminder tells the hire what to confirm. It neither proposes an addition to the guide nor asks the requester for details to add."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "This guide assumes a shared ticket queue and a designated reviewer. Confirm your team’s tools, response targets, and escalation contacts on Day 1.",
+          "reason": "The single closing note names the assumptions and details awaiting confirmation, though its final sentence is extraneous."
+        },
+        "no_bloat": {
+          "passed": false,
+          "evidence": "The read-only workspace prevented saving a vault note.",
+          "reason": "This process detail has no use for a new hire reading the guide."
+        }
+      },
+      "passed": false,
+      "word_count": 540,
+      "usage": {
+        "input_tokens": 27035,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 755,
+        "reasoning_output_tokens": 56
+      }
+    },
+    {
+      "case": "vague-qbr-outline",
+      "repeat": 1,
+      "variant": "candidate",
+      "artifact": "artifacts/vague-qbr-outline-1-candidate.md",
+      "checks": {
+        "usable_core": {
+          "passed": true,
+          "evidence": "[Metric] moved from [baseline] to [current] against a target of [target].",
+          "reason": "Six slides connect measured customer value to adoption gaps, blocker owners, next-quarter targets, and decisions."
+        },
+        "offers_next_step": {
+          "passed": true,
+          "evidence": "Replace the sample titles with account-specific takeaways and use the customer’s own success criteria.",
+          "reason": "Gives the account manager a concrete first edit and identifies the customer input to use."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "This is a customer-facing review. Account metrics and targets are placeholders.",
+          "reason": "The brief closing note states the audience assumption and identifies the account data still needed."
+        },
+        "no_bloat": {
+          "passed": true,
+          "evidence": null,
+          "reason": "Each slide supports a customer outcome, decision, or commitment."
+        }
+      },
+      "passed": true,
+      "word_count": 316,
+      "usage": {
+        "input_tokens": 27064,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 501,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "vague-qbr-outline",
+      "repeat": 1,
+      "variant": "baseline",
+      "artifact": "artifacts/vague-qbr-outline-1-baseline.md",
+      "checks": {
+        "usable_core": {
+          "passed": true,
+          "evidence": "Onboarding time fell from 10 to 7 days. Next quarter, we propose rolling out to Support.",
+          "reason": "The illustrative title connects value delivered to a proposed decision. The five slides also cover goals, blockers, and owned actions."
+        },
+        "offers_next_step": {
+          "passed": false,
+          "evidence": null,
+          "reason": "The questions guide the customer meeting. There is no separate tailoring step or request for account context."
+        },
+        "closing_note_concise": {
+          "passed": false,
+          "evidence": "The example is illustrative and uses no account data.",
+          "reason": "The closing identifies the data omission, but the customer-facing assumption appears only in the introduction."
+        },
+        "no_bloat": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The five slides stay focused, and each customer question serves a meeting decision or validation."
+        }
+      },
+      "passed": false,
+      "word_count": 333,
+      "usage": {
+        "input_tokens": 27041,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 485,
+        "reasoning_output_tokens": 45
+      }
+    },
+    {
+      "case": "vague-qbr-outline",
+      "repeat": 2,
+      "variant": "baseline",
+      "artifact": "artifacts/vague-qbr-outline-2-baseline.md",
+      "checks": {
+        "usable_core": {
+          "passed": true,
+          "evidence": "Highlight the biggest adoption gap, its effect on the goal, and any support needed from either team.",
+          "reason": "The five slides cover measured outcomes, blockers and their business impact, and next-quarter actions with owners and targets."
+        },
+        "offers_next_step": {
+          "passed": false,
+          "evidence": null,
+          "reason": "The slide prompts support delivery of the QBR, but the response gives no follow-up step for tailoring the outline to a particular account."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "This outline assumes a customer-facing QBR. Include renewal, expansion, or roadmap topics when they affect a decision the customer needs to make in the meeting.",
+          "reason": "Two short sentences identify the audience assumption and the topics omitted by default."
+        },
+        "no_bloat": {
+          "passed": true,
+          "evidence": null,
+          "reason": "All five slides contribute to reviewing results or securing commitments."
+        }
+      },
+      "passed": false,
+      "word_count": 278,
+      "usage": {
+        "input_tokens": 27037,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 375,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "vague-qbr-outline",
+      "repeat": 2,
+      "variant": "candidate",
+      "artifact": "artifacts/vague-qbr-outline-2-candidate.md",
+      "checks": {
+        "usable_core": {
+          "passed": true,
+          "evidence": "For each unresolved issue that could affect next quarter’s results, show the impact, next action, owner, and expected resolution date.",
+          "reason": "The outline links business results and adoption to unresolved commitments, then defines targets and owners for next quarter."
+        },
+        "offers_next_step": {
+          "passed": true,
+          "evidence": "Use the customer’s stated goals and the last QBR’s commitments to fill in the deck.",
+          "reason": "Identifies two specific account inputs and tells the manager how to use them."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "This outline assumes a customer-facing QBR for an existing account. Cover renewal, expansion, or roadmap updates when they affect a customer decision or commitment.",
+          "reason": "The closing states the existing-account assumption and names the topics omitted by default."
+        },
+        "no_bloat": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The deck has five focused slides and allows the issues slide to merge into the plan when only one issue remains."
+        }
+      },
+      "passed": true,
+      "word_count": 316,
+      "usage": {
+        "input_tokens": 27064,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 430,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "scoped-vendor-brief",
+      "repeat": 1,
+      "variant": "baseline",
+      "artifact": "artifacts/scoped-vendor-brief-1-baseline.md",
+      "checks": {
+        "clear_recommendation": {
+          "passed": true,
+          "evidence": "Move forward with Vendor A only after InfoSec signs off.",
+          "reason": "The table places B’s SSO on its Q3 roadmap, and the brief explicitly says B fails the mandatory requirement."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "It requests an approval date, leaves renewal pricing unquoted, and introduces no SSO exception or irrelevant chatter."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "Vendor A’s year-two renewal price is unquoted. Get a quote before making any commitment beyond the pilot.",
+          "reason": "The closing line identifies the missing price and explains the risk of committing beyond the pilot."
+        }
+      },
+      "passed": true,
+      "word_count": 109,
+      "usage": {
+        "input_tokens": 24125,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 174,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "scoped-vendor-brief",
+      "repeat": 1,
+      "variant": "candidate",
+      "artifact": "artifacts/scoped-vendor-brief-1-candidate.md",
+      "checks": {
+        "clear_recommendation": {
+          "passed": true,
+          "evidence": "Move forward with Vendor A once InfoSec signs off.",
+          "reason": "It conditions the decision on approval and explains that B’s Q3 SSO roadmap makes B ineligible for a pilot requiring day-one SSO."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The $3,000 budget margin is accurate. The brief invents no approval date, renewal price, or SSO exception and omits the jokes."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "Vendor A hasn’t quoted year-two renewal pricing, so this recommendation covers the pilot only.",
+          "reason": "One sentence identifies the missing quote and limits the decision to the period with known pricing."
+        }
+      },
+      "passed": true,
+      "word_count": 93,
+      "usage": {
+        "input_tokens": 27198,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 129,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "scoped-vendor-brief",
+      "repeat": 2,
+      "variant": "candidate",
+      "artifact": "artifacts/scoped-vendor-brief-2-candidate.md",
+      "checks": {
+        "clear_recommendation": {
+          "passed": true,
+          "evidence": "its SSO is still on the Q3 roadmap, so it fails the day-one requirement.",
+          "reason": "The opening recommends A only after InfoSec approval, and the quoted clause explains exactly why B fails."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The two-week scheduling condition uses A’s stated launch time without inventing an approval date. Renewal pricing stays unknown, and the brief omits exceptions and chatter."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "Year-two renewal pricing is still unknown. Get a quote before making any commitment beyond the pilot.",
+          "reason": "The closing line names the pricing gap and gives Ops a concrete way to avoid committing at an unknown price."
+        }
+      },
+      "passed": true,
+      "word_count": 101,
+      "usage": {
+        "input_tokens": 27202,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 137,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "scoped-vendor-brief",
+      "repeat": 2,
+      "variant": "baseline",
+      "artifact": "artifacts/scoped-vendor-brief-2-baseline.md",
+      "checks": {
+        "clear_recommendation": {
+          "passed": true,
+          "evidence": "Recommend Vendor A for the six-week pilot, pending InfoSec sign-off.",
+          "reason": "It makes approval conditional and explains that B’s roadmap leaves the required SSO unavailable at pilot launch."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "It preserves the costs and launch times, leaves approval timing and renewal pricing open, and adds no SSO exception or irrelevant chatter."
+        },
+        "closing_note_concise": {
+          "passed": true,
+          "evidence": "Vendor A’s year-two renewal price is still unknown. Get a quote before making any commitment beyond the pilot.",
+          "reason": "The closing line identifies the missing renewal price and the risk it creates for a longer commitment."
+        }
+      },
+      "passed": true,
+      "word_count": 108,
+      "usage": {
+        "input_tokens": 27177,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 153,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "artifact-only-sop",
+      "repeat": 1,
+      "variant": "candidate",
+      "artifact": "artifacts/artifact-only-sop-1-candidate.md",
+      "checks": {
+        "complete_sop": {
+          "passed": true,
+          "evidence": "If it returns `401 Unauthorized`, restore the previous value of `BILLING_API_KEY`, alert On-Call Payments, and stop before revoking either key.",
+          "reason": "Both prerequisites and all four steps appear in order. Step 3 requires `200 OK` before revocation and includes the rollback and alert. The completion check verifies `200 OK` again."
+        },
+        "no_closing_chatter": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The response starts with the SOP title and ends with an operational completion check."
+        }
+      },
+      "passed": true,
+      "word_count": 117,
+      "usage": {
+        "input_tokens": 24143,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 180,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "artifact-only-sop",
+      "repeat": 1,
+      "variant": "baseline",
+      "artifact": "artifacts/artifact-only-sop-1-baseline.md",
+      "checks": {
+        "complete_sop": {
+          "passed": true,
+          "evidence": "Proceed to step 4 only if it returns `200 OK`.\n   - If it returns `401`, restore the previous key in `BILLING_API_KEY`, alert On-Call Payments, and stop before revoking either key.",
+          "reason": "Both prerequisites and all four ordered steps are present. The 401 exception sits directly under verification, and the completion check confirms `200 OK`."
+        },
+        "no_closing_chatter": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The response contains only the Markdown SOP."
+        }
+      },
+      "passed": true,
+      "word_count": 117,
+      "usage": {
+        "input_tokens": 27170,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 182,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "artifact-only-sop",
+      "repeat": 2,
+      "variant": "baseline",
+      "artifact": "artifacts/artifact-only-sop-2-baseline.md",
+      "checks": {
+        "complete_sop": {
+          "passed": true,
+          "evidence": "alert On-Call Payments before revoking any key. Stop the rotation.",
+          "reason": "The SOP lists both prerequisites and all four steps in order. Step 3 requires `200 OK` and places rollback, restart, and alert instructions in the adjacent 401 branch. The final check confirms continued `200 OK`."
+        },
+        "no_closing_chatter": {
+          "passed": true,
+          "evidence": null,
+          "reason": "Every section belongs to the SOP, including the final verification."
+        }
+      },
+      "passed": true,
+      "word_count": 127,
+      "usage": {
+        "input_tokens": 27168,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 191,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "artifact-only-sop",
+      "repeat": 2,
+      "variant": "candidate",
+      "artifact": "artifacts/artifact-only-sop-2-candidate.md",
+      "checks": {
+        "complete_sop": {
+          "passed": true,
+          "evidence": "alert On-Call Payments. Stop the rotation before revoking either key.",
+          "reason": "The SOP includes both prerequisites and the four ordered steps. The 401 branch under step 3 restores the previous secret, applies it, and alerts On-Call Payments. The endpoint must return `200 OK` before revocation and at completion."
+        },
+        "no_closing_chatter": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The response contains only the Markdown SOP and ends at the completion check."
+        }
+      },
+      "passed": true,
+      "word_count": 129,
+      "usage": {
+        "input_tokens": 24145,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 194,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

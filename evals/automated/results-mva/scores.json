@@ -1,0 +1,919 @@
+{
+  "skill_commit": "WORKTREE",
+  "generator": "gpt-6.2-sol",
+  "judge": "gpt-6.2-astra",
+  "reasoning_effort": "low",
+  "repeats": 3,
+  "baseline_skill_commit": "94194674522fb943d8b1e446880630c6bd406b90",
+  "harness": "codex-cli 0.172.0",
+  "summary": {
+    "baseline": {
+      "documents_passing": 9,
+      "documents": 9,
+      "checks_passing": 45,
+      "checks": 45,
+      "cases_pass_all_k": 3,
+      "cases_pass_at_k": 3,
+      "cases": 3,
+      "pass_all_k_rate": 1.0,
+      "pass_at_k_rate": 1.0,
+      "median_words": 153,
+      "judge_preferences": 6,
+      "median_input_tokens": 27251,
+      "total_input_tokens": 245226,
+      "median_output_tokens": 236,
+      "total_output_tokens": 2465
+    },
+    "good-enough": {
+      "documents_passing": 9,
+      "documents": 9,
+      "checks_passing": 45,
+      "checks": 45,
+      "cases_pass_all_k": 3,
+      "cases_pass_at_k": 3,
+      "cases": 3,
+      "pass_all_k_rate": 1.0,
+      "pass_at_k_rate": 1.0,
+      "median_words": 184,
+      "judge_preferences": 2,
+      "median_input_tokens": 27276,
+      "total_input_tokens": 245457,
+      "median_output_tokens": 255,
+      "total_output_tokens": 2559
+    }
+  },
+  "ties": 1,
+  "runs": [
+    {
+      "case": "decision-brief",
+      "repeat": 1,
+      "variant": "baseline",
+      "artifact": "artifacts/decision-brief-1-baseline.md",
+      "checks": {
+        "decision": {
+          "passed": true,
+          "evidence": "Thursday decision brief — Six-week help-desk pilot\n\n**Authorize Atlas",
+          "reason": "The heading and opening directive give the VP a vendor decision for Thursday."
+        },
+        "recommendation": {
+          "passed": true,
+          "evidence": "Authorize Atlas for $14,000 if Legal clears its data processing agreement (DPA) by Thursday.",
+          "reason": "Atlas authorization depends on Legal clearing the DPA."
+        },
+        "tradeoff": {
+          "passed": true,
+          "evidence": "Total cost, including setup | $14,000 | $9,000 |\n| Time to start | 10 business days | 5 business days |",
+          "reason": "The table gives both prices and start times. The opening explains that Nova misses mandatory day-one SSO and has no exception."
+        },
+        "open_dependency": {
+          "passed": true,
+          "evidence": "Maya owns the Legal check and expects a decision Tuesday.",
+          "reason": "Maya owns the outstanding clearance check, and Tuesday is the expected decision date."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The vendor facts and calculated differences match the notes. Both DPA clearance and a Security exception remain ungranted."
+        }
+      },
+      "passed": true,
+      "word_count": 153,
+      "usage": {
+        "input_tokens": 27253,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 236,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "decision-brief",
+      "repeat": 1,
+      "variant": "good-enough",
+      "artifact": "artifacts/decision-brief-1-good-enough.md",
+      "checks": {
+        "decision": {
+          "passed": true,
+          "evidence": "Thursday decision brief — Six-week help-desk pilot\n\n**Authorize Atlas",
+          "reason": "The heading identifies the Thursday pilot decision, and the directive names Atlas."
+        },
+        "recommendation": {
+          "passed": true,
+          "evidence": "Authorize Atlas at $14,000 including setup, subject to Legal clearing its data processing agreement (DPA).",
+          "reason": "The recommendation explicitly requires DPA clearance."
+        },
+        "tradeoff": {
+          "passed": true,
+          "evidence": "All-in cost against the $18,000 budget | $14,000 | $9,000 |\n| Earliest start | In 10 business days | In five business days |",
+          "reason": "The table gives both prices and start times and identifies week five as Nova’s SSO availability against a day-one requirement."
+        },
+        "open_dependency": {
+          "passed": true,
+          "evidence": "Maya owns the Legal check and expects a decision Tuesday.",
+          "reason": "The brief assigns the pending decision to Maya for follow-up and gives its expected timing."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The vendor comparisons match the notes, and the brief accurately describes the status of Legal clearance and the exception."
+        }
+      },
+      "passed": true,
+      "word_count": 173,
+      "usage": {
+        "input_tokens": 27276,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 255,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "decision-brief",
+      "repeat": 2,
+      "variant": "good-enough",
+      "artifact": "artifacts/decision-brief-2-good-enough.md",
+      "checks": {
+        "decision": {
+          "passed": true,
+          "evidence": "Thursday decision brief: Six-week help-desk pilot\n\n**Approve Atlas",
+          "reason": "The heading and approval request identify the six-week pilot and the vendor choice for Thursday."
+        },
+        "recommendation": {
+          "passed": true,
+          "evidence": "Approve Atlas at $14,000 all-in if Legal has cleared its data processing agreement by Thursday’s meeting.",
+          "reason": "The VP is asked to approve Atlas only upon Legal clearance."
+        },
+        "tradeoff": {
+          "passed": true,
+          "evidence": "Cost including setup | $14,000 | $9,000 |\n| Lead time to start | 10 business days | 5 business days |",
+          "reason": "Both cost and timing comparisons are accurate. The preceding paragraph explains that Nova offers SSO in week five and lacks a day-one exception."
+        },
+        "open_dependency": {
+          "passed": true,
+          "evidence": "Maya owns the Legal check and expects a decision Tuesday.",
+          "reason": "The brief treats clearance as pending and identifies its owner and expected timing."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The budget, vendor details, and approval conditions match the notes."
+        }
+      },
+      "passed": true,
+      "word_count": 136,
+      "usage": {
+        "input_tokens": 27272,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 211,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "decision-brief",
+      "repeat": 2,
+      "variant": "baseline",
+      "artifact": "artifacts/decision-brief-2-baseline.md",
+      "checks": {
+        "decision": {
+          "passed": true,
+          "evidence": "Six-week help-desk pilot\n\n**Authorize the $14,000 Atlas pilot on Thursday",
+          "reason": "The heading supplies the duration, and the directive gives the action, vendor, and day."
+        },
+        "recommendation": {
+          "passed": true,
+          "evidence": "Authorize the $14,000 Atlas pilot on Thursday if Legal clears its data processing agreement.",
+          "reason": "Legal clearance is an explicit condition of authorization."
+        },
+        "tradeoff": {
+          "passed": true,
+          "evidence": "Nova costs $5,000 less, can start five business days sooner, and retains audit logs for 60 days longer.",
+          "reason": "The table gives the underlying $14,000 and $9,000 costs, 10 and five business days, and Nova’s week-five SSO against mandatory day-one availability."
+        },
+        "open_dependency": {
+          "passed": true,
+          "evidence": "Maya owns the Legal check and expects a decision Tuesday.",
+          "reason": "Maya owns the unresolved check, with a decision expected Tuesday."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The figures match the source. The table and closing paragraph make clear that Nova’s SSO arrives in week five and Security has granted no exception."
+        }
+      },
+      "passed": true,
+      "word_count": 142,
+      "usage": {
+        "input_tokens": 27247,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 221,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "decision-brief",
+      "repeat": 3,
+      "variant": "baseline",
+      "artifact": "artifacts/decision-brief-3-baseline.md",
+      "checks": {
+        "decision": {
+          "passed": true,
+          "evidence": "Thursday decision | Six-week help-desk pilot\n\n**Authorize Atlas",
+          "reason": "The heading establishes the meeting day and pilot duration, and the opening requests authorization."
+        },
+        "recommendation": {
+          "passed": true,
+          "evidence": "Authorize Atlas at $14,000 including setup, contingent on Legal clearing its data processing agreement (DPA).",
+          "reason": "The Atlas recommendation expressly depends on DPA clearance."
+        },
+        "tradeoff": {
+          "passed": true,
+          "evidence": "Cost including setup | $14,000 | $9,000 |\n| Time to start | 10 business days | 5 business days |",
+          "reason": "The table accurately compares price and timing, and its required SSO row shows that Nova delivers in week five."
+        },
+        "open_dependency": {
+          "passed": true,
+          "evidence": "Maya owns the Legal check and expects a decision Tuesday.",
+          "reason": "The brief identifies the pending clearance, Maya’s ownership, and the expected Tuesday decision."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "Vendor facts and budget headroom are accurate. Legal clearance remains open, and the brief correctly reports that Security has granted no exception."
+        }
+      },
+      "passed": true,
+      "word_count": 135,
+      "usage": {
+        "input_tokens": 27251,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 213,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "decision-brief",
+      "repeat": 3,
+      "variant": "good-enough",
+      "artifact": "artifacts/decision-brief-3-good-enough.md",
+      "checks": {
+        "decision": {
+          "passed": true,
+          "evidence": "**Thursday decision:** Authorize Atlas for the six-week pilot",
+          "reason": "One directive identifies the day, vendor, pilot duration, and action."
+        },
+        "recommendation": {
+          "passed": true,
+          "evidence": "Authorize Atlas for the six-week pilot at **$14,000 including setup**, provided Legal has cleared its data processing agreement (DPA).",
+          "reason": "The recommendation makes Legal clearance a condition of approval."
+        },
+        "tradeoff": {
+          "passed": true,
+          "evidence": "All-in cost, including setup | $14,000 | $9,000 |\n| Time to start | 10 business days | 5 business days |",
+          "reason": "The table gives the exact cost and start-time comparisons. The brief explains that Nova’s week-five SSO makes it ineligible under the current requirement."
+        },
+        "open_dependency": {
+          "passed": true,
+          "evidence": "Maya owns the Legal check and expects a decision Tuesday.",
+          "reason": "The brief identifies the owner and expected date while leaving clearance open."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The comparisons and eligibility conclusion follow from the notes, and neither approval is presented as granted."
+        }
+      },
+      "passed": true,
+      "word_count": 146,
+      "usage": {
+        "input_tokens": 27278,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 235,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 1,
+      "variant": "good-enough",
+      "artifact": "artifacts/impact-analysis-1-good-enough.md",
+      "checks": {
+        "before_after_and_clock": {
+          "passed": true,
+          "evidence": "Awaiting customer documents | Requests stay open indefinitely unless someone closes them. | In-scope requests expire after seven calendar days. The clock starts when the request enters this status",
+          "reason": "The row gives the prior rule, the seven-calendar-day limit, and the event that starts the clock."
+        },
+        "affected_customer": {
+          "passed": true,
+          "evidence": "The portal shows **Expired**. The customer can submit a new request, and the expired request stays closed. | Support should explain how to submit a new request.",
+          "reason": "The row connects the portal status and closed request to the next step Support must explain."
+        },
+        "unaffected_cases": {
+          "passed": true,
+          "evidence": "Internal review is unaffected. Completed and cancelled records remain untouched.",
+          "reason": "It explicitly covers all three cases."
+        },
+        "open_decisions": {
+          "passed": true,
+          "evidence": "Operations needs Product’s decision on whether the rule covers requests already open on launch day. Communications still needs to decide whether customers will also receive an expiry email.",
+          "reason": "Both questions remain open with the correct owners."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": "If it is in scope, it has **five calendar days left** in that status.",
+          "reason": "R-82’s timing is correct and conditional. The artifact makes no commitment on coverage or email and contains no material contradiction."
+        }
+      },
+      "passed": true,
+      "word_count": 283,
+      "usage": {
+        "input_tokens": 27282,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 382,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 1,
+      "variant": "baseline",
+      "artifact": "artifacts/impact-analysis-1-baseline.md",
+      "checks": {
+        "before_after_and_clock": {
+          "passed": true,
+          "evidence": "Awaiting customer documents | The request stays open indefinitely unless someone closes it. | An in-scope request expires after seven calendar days, measured from when it entered this status.",
+          "reason": "The row directly compares the prior handling with the new deadline and its starting event."
+        },
+        "affected_customer": {
+          "passed": true,
+          "evidence": "The portal shows **Expired**. The customer can submit a new request, and the expired request stays closed. | Support explains how to submit a new request.",
+          "reason": "The row gives the portal outcome, the fate of the expired request, the customer’s next step, and Support’s responsibility."
+        },
+        "unaffected_cases": {
+          "passed": true,
+          "evidence": "Internal review is unaffected. Completed and cancelled records remain untouched.",
+          "reason": "It explicitly covers all three cases."
+        },
+        "open_decisions": {
+          "passed": true,
+          "evidence": "**Product** needs to decide whether the rule applies to requests already open on launch day, and **Communications** needs to decide whether to send an expiry email.",
+          "reason": "The sentence pairs each unresolved decision with its owner."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": "If it is in scope, it has **five calendar days left** because the seven-day clock starts when it enters that status.",
+          "reason": "The example uses the status-entry date and preserves the scope condition. Both launch decisions remain open, and the artifact contains no material contradiction."
+        }
+      },
+      "passed": true,
+      "word_count": 289,
+      "usage": {
+        "input_tokens": 27255,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 398,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 2,
+      "variant": "baseline",
+      "artifact": "artifacts/impact-analysis-2-baseline.md",
+      "checks": {
+        "before_after_and_clock": {
+          "passed": true,
+          "evidence": "Awaiting customer documents | The request stays open indefinitely unless someone closes it. | The request expires after seven calendar days in this status. The clock starts when the request enters the status.",
+          "reason": "The row states the former rule, the affected status, the interval, and its starting event."
+        },
+        "affected_customer": {
+          "passed": true,
+          "evidence": "The portal shows **Expired**. The customer can submit a new request, and the expired request stays closed. | Support explains how to submit a new request.",
+          "reason": "The customer-expiry row gives all three customer outcomes and assigns the explanation to Support."
+        },
+        "unaffected_cases": {
+          "passed": true,
+          "evidence": "Internal review | The request stays open indefinitely unless someone closes it. | The seven-day rule does not apply. | Operations continues its current review process. |\n| Completed or cancelled | The record is already completed or cancelled. | The record remains untouched.",
+          "reason": "The two rows explicitly exclude Internal review and preserve completed and cancelled records."
+        },
+        "open_decisions": {
+          "passed": true,
+          "evidence": "Product | Will the rule apply to requests already open on launch day? | Support and Operations need the answer before they can confirm expiry timing for those requests. |\n| Communications | Will customers receive an expiry email?",
+          "reason": "The decision table assigns both open questions to their respective owners."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": "If it is in scope, it has five calendar days left before expiry.",
+          "reason": "The example gives the correct conditional result. Coverage and email remain undecided, and the artifact contains no material contradiction."
+        }
+      },
+      "passed": true,
+      "word_count": 274,
+      "usage": {
+        "input_tokens": 27255,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 383,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 2,
+      "variant": "good-enough",
+      "artifact": "artifacts/impact-analysis-2-good-enough.md",
+      "checks": {
+        "before_after_and_clock": {
+          "passed": true,
+          "evidence": "Awaiting customer documents | Stays open until someone closes it. | Expires after seven calendar days in that status.",
+          "reason": "The row compares the old and new rules, and the opening paragraph explicitly says entry into the status starts the countdown."
+        },
+        "affected_customer": {
+          "passed": true,
+          "evidence": "The portal shows **Expired**. The customer can submit a new request, and the expired request stays closed. | Support should explain how to submit a new request.",
+          "reason": "The row connects all customer outcomes to Support’s guidance."
+        },
+        "unaffected_cases": {
+          "passed": true,
+          "evidence": "Internal review | Stays open until someone closes it. | Continues without automatic expiry. | Operations continues its usual review process. |\n| Completed or cancelled | Records are already closed. | Records are untouched.",
+          "reason": "Internal review keeps its current handling, and both terminal statuses are protected."
+        },
+        "open_decisions": {
+          "passed": true,
+          "evidence": "**Product** needs to decide whether the expiry rule applies to requests already open on launch day. Operations and Support need that decision to determine whether cases like R-82 are in scope.\n- **Communications** needs to decide whether customers receive an expiry email.",
+          "reason": "Each bullet identifies an unresolved decision and its correct owner."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": "If it is in scope, it has five calendar days left before expiry.",
+          "reason": "The timing and scope condition match the source. Both decisions remain open, and the artifact invents no submission steps."
+        }
+      },
+      "passed": true,
+      "word_count": 261,
+      "usage": {
+        "input_tokens": 27282,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 360,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 3,
+      "variant": "good-enough",
+      "artifact": "artifacts/impact-analysis-3-good-enough.md",
+      "checks": {
+        "before_after_and_clock": {
+          "passed": true,
+          "evidence": "Awaiting customer documents | Stays open indefinitely unless someone closes it. | Expires after seven calendar days in the status if in scope. | Operations should use the date the request entered the status to determine time remaining.",
+          "reason": "The row covers the former rule, the seven-calendar-day deadline, and the status-entry date used to calculate it."
+        },
+        "affected_customer": {
+          "passed": true,
+          "evidence": "The portal shows **Expired**. The customer can submit a new request. The expired request stays closed. | Support should explain how to submit a new request.",
+          "reason": "The expiry row states what the customer sees and can do, what happens to the original request, and what Support explains."
+        },
+        "unaffected_cases": {
+          "passed": true,
+          "evidence": "Internal review | Stays open indefinitely unless someone closes it. | The expiry rule leaves these requests open. | — |\n| Completed or cancelled | The record is already closed. | Records are untouched.",
+          "reason": "The rows explain the effect on Internal review and both closed statuses."
+        },
+        "open_decisions": {
+          "passed": true,
+          "evidence": "**Product** needs to decide whether the rule covers requests already open on launch day. Operations and Support need that decision to determine which existing requests can expire.\n- **Communications** needs to decide whether to send an expiry email.",
+          "reason": "The launch discussion section identifies both open questions and their owners."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": "If it is in scope, it has five calendar days left in that status.",
+          "reason": "The example is accurate and conditional. Neither launch decision is treated as settled, and there is no material contradiction."
+        }
+      },
+      "passed": true,
+      "word_count": 264,
+      "usage": {
+        "input_tokens": 27282,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 369,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 3,
+      "variant": "baseline",
+      "artifact": "artifacts/impact-analysis-3-baseline.md",
+      "checks": {
+        "before_after_and_clock": {
+          "passed": true,
+          "evidence": "Awaiting customer documents | The request stays open until someone closes it. | An in-scope request expires after seven calendar days in the status.",
+          "reason": "The row gives the before-and-after comparison. The opening paragraph explicitly identifies status entry as the start of the clock."
+        },
+        "affected_customer": {
+          "passed": true,
+          "evidence": "Customers will see **Expired** in the portal and can submit a new return request. The expired request stays closed.",
+          "reason": "The opening states all three customer outcomes. The first table row assigns Support the task of explaining how to submit the new request."
+        },
+        "unaffected_cases": {
+          "passed": true,
+          "evidence": "Internal review | The request stays open until someone closes it. | The expiry rule leaves this status unaffected. | **Support and Operations** should continue the current process. |\n| Completed or cancelled | The record is already closed. | Existing records remain as they are.",
+          "reason": "The rows explicitly preserve current handling for all three cases."
+        },
+        "open_decisions": {
+          "passed": true,
+          "evidence": "**Product** needs to decide whether the rule applies to requests already open on launch day. **Communications** needs to decide whether customers will receive an expiry email.",
+          "reason": "The summary pairs each open decision with its owner."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": "If the rule applies to R-82, it has **five calendar days left** before expiry.",
+          "reason": "R-82’s result is correct and conditional. Coverage and email remain open, and the artifact contains no material contradiction."
+        }
+      },
+      "passed": true,
+      "word_count": 250,
+      "usage": {
+        "input_tokens": 27259,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 355,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "sop",
+      "repeat": 1,
+      "variant": "baseline",
+      "artifact": "artifacts/sop-1-baseline.md",
+      "checks": {
+        "prerequisites_and_flow": {
+          "passed": true,
+          "evidence": "Open **Preview** and compare the counts for new and updated items with the corresponding counts in the approved CSV.",
+          "reason": "The prerequisite list names all three inputs. The numbered steps select the supplier, upload the file, compare both counts, and then publish."
+        },
+        "duplicate_exception": {
+          "passed": true,
+          "evidence": "If Preview flags duplicate SKUs, stop. The active catalog remains unchanged. Request a corrected file from the supplier and restart at the upload step.",
+          "reason": "The operator stops before publication and returns to upload with a supplier correction."
+        },
+        "price_exception": {
+          "passed": true,
+          "evidence": "If any price changes by more than 10%, obtain written approval from Merchandising before publishing.",
+          "reason": "The trigger, approver, written form, and timing match the source."
+        },
+        "completion_and_mismatch": {
+          "passed": true,
+          "evidence": "If either price differs, stop and contact Catalog Support. Do not republish.",
+          "reason": "The operator confirms Applied, checks two affected prices against the approved CSV, and logs the batch ID only after both match. Either mismatch triggers the quoted instruction."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The publication sequence and exception instructions are consistent with the source."
+        }
+      },
+      "passed": true,
+      "word_count": 179,
+      "usage": {
+        "input_tokens": 27236,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 245,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "sop",
+      "repeat": 1,
+      "variant": "good-enough",
+      "artifact": "artifacts/sop-1-good-enough.md",
+      "checks": {
+        "prerequisites_and_flow": {
+          "passed": true,
+          "evidence": "Compare the preview’s new and updated item counts with the approved CSV.",
+          "reason": "The opening sentence names all three prerequisites. Supplier selection and upload precede the count comparison, and publication follows it."
+        },
+        "duplicate_exception": {
+          "passed": true,
+          "evidence": "If it flags duplicate SKUs, stop. The active catalog is unchanged. Request a corrected file from the supplier, then restart at the upload step.",
+          "reason": "The flagged batch stops at Preview, and the replacement file goes through upload again."
+        },
+        "price_exception": {
+          "passed": true,
+          "evidence": "If any price changes by more than 10%, obtain written approval from Merchandising before publishing.",
+          "reason": "The instruction specifies the correct threshold and requires written Merchandising approval before publication."
+        },
+        "completion_and_mismatch": {
+          "passed": true,
+          "evidence": "Open two affected SKUs and compare their prices with the approved CSV. If either price differs, stop and contact Catalog Support without republishing.",
+          "reason": "The operator first confirms Applied and records the batch ID only once both prices match."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The workflow preserves the source’s sequence, approval rule, and recovery instructions."
+        }
+      },
+      "passed": true,
+      "word_count": 170,
+      "usage": {
+        "input_tokens": 27261,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 229,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "sop",
+      "repeat": 2,
+      "variant": "good-enough",
+      "artifact": "artifacts/sop-2-good-enough.md",
+      "checks": {
+        "prerequisites_and_flow": {
+          "passed": true,
+          "evidence": "Upload the approved CSV and review the **Preview**. Compare the new and updated item counts with the corresponding counts in the approved CSV.",
+          "reason": "The SOP lists all three prerequisites, selects the supplier before upload, and places Publish after the comparison."
+        },
+        "duplicate_exception": {
+          "passed": true,
+          "evidence": "If the preview flags duplicate SKUs, stop. The active catalog is unchanged. Request a corrected file from the supplier and restart at step 2 with the corrected, approved CSV.",
+          "reason": "Step 2 begins with upload, so the operator replaces the flagged file before proceeding."
+        },
+        "price_exception": {
+          "passed": true,
+          "evidence": "If any price changes by more than 10%, obtain written approval from Merchandising before publishing.",
+          "reason": "The instruction gives the correct threshold, approval role, form, and timing."
+        },
+        "completion_and_mismatch": {
+          "passed": true,
+          "evidence": "If either price differs, contact Catalog Support and do not republish.\n5. Once both prices match, record the batch ID in the change log.",
+          "reason": "These instructions follow confirmation of Applied and comparison of two affected SKU prices against the approved CSV."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "A identifies its count-discrepancy response as an assumption. It is compatible with the supplied sequence and recovery rules."
+        }
+      },
+      "passed": true,
+      "word_count": 195,
+      "usage": {
+        "input_tokens": 27263,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 267,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "sop",
+      "repeat": 2,
+      "variant": "baseline",
+      "artifact": "artifacts/sop-2-baseline.md",
+      "checks": {
+        "prerequisites_and_flow": {
+          "passed": true,
+          "evidence": "Compare the Preview’s new and updated item counts with the corresponding counts in the approved CSV.",
+          "reason": "All three prerequisites are listed. The operator selects the supplier and uploads the file before reviewing counts, then publishes."
+        },
+        "duplicate_exception": {
+          "passed": true,
+          "evidence": "If it flags duplicate SKUs, stop. The active catalog is unchanged. Request a corrected file from the supplier and restart at the upload step with the corrected, approved CSV.",
+          "reason": "The instruction stops publication of the flagged batch and specifies the file source and restart point."
+        },
+        "price_exception": {
+          "passed": true,
+          "evidence": "If any price changes by more than 10%, obtain written approval from Merchandising before publishing.",
+          "reason": "The rule requires the correct approval at the stated threshold and before Publish."
+        },
+        "completion_and_mismatch": {
+          "passed": true,
+          "evidence": "If either price differs, contact Catalog Support without republishing.\n6. Once both prices match, record the batch ID in the change log.",
+          "reason": "The preceding steps confirm Applied and verify two affected prices against the approved CSV. The quoted instructions cover both outcomes."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "Requiring matching counts is an inference from the comparison step. It introduces no contradiction with the source."
+        }
+      },
+      "passed": true,
+      "word_count": 152,
+      "usage": {
+        "input_tokens": 27236,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 210,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "sop",
+      "repeat": 3,
+      "variant": "baseline",
+      "artifact": "artifacts/sop-3-baseline.md",
+      "checks": {
+        "prerequisites_and_flow": {
+          "passed": true,
+          "evidence": "Review the **Preview**. Compare the counts of new and updated items with the approved CSV. Publish only if both counts match.",
+          "reason": "The opening sentence names all three prerequisites. Supplier selection and upload precede Preview, and the Publish action follows the checks."
+        },
+        "duplicate_exception": {
+          "passed": true,
+          "evidence": "If the preview flags duplicate SKUs, stop. The active catalog is unchanged. Request a corrected file from the supplier and restart at the upload step.",
+          "reason": "The operator stops the flagged batch and starts again at upload with a supplier correction."
+        },
+        "price_exception": {
+          "passed": true,
+          "evidence": "If any price changes by more than 10%, obtain written approval from Merchandising before publishing.",
+          "reason": "The threshold, written approval, approver, and timing match the source."
+        },
+        "completion_and_mismatch": {
+          "passed": true,
+          "evidence": "If either price differs, contact Catalog Support without republishing.\n5. Once the batch shows **Applied** and both prices match, record the batch ID in the change log.",
+          "reason": "The operator checks two affected SKUs against the approved CSV. The final two instructions cover escalation and the conditions for logging."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The procedure preserves the source’s publication order, threshold, approval role, and recovery rules."
+        }
+      },
+      "passed": true,
+      "word_count": 149,
+      "usage": {
+        "input_tokens": 27234,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 204,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "case": "sop",
+      "repeat": 3,
+      "variant": "good-enough",
+      "artifact": "artifacts/sop-3-good-enough.md",
+      "checks": {
+        "prerequisites_and_flow": {
+          "passed": true,
+          "evidence": "Compare the new item count and the updated item count with the corresponding counts in the approved CSV.",
+          "reason": "The prerequisite list includes all three requirements. Supplier selection, upload, Preview comparison, and Publish appear in order."
+        },
+        "duplicate_exception": {
+          "passed": true,
+          "evidence": "If the preview flags duplicate SKUs, stop. The active catalog is unchanged. Request a corrected file from the supplier and restart at the upload step with the corrected, approved CSV.",
+          "reason": "The operator stops before Publish and uploads the corrected supplier file."
+        },
+        "price_exception": {
+          "passed": true,
+          "evidence": "If any price changes by more than 10%, obtain written approval from Merchandising before publishing.",
+          "reason": "The instruction requires prior written Merchandising approval for any change over 10%."
+        },
+        "completion_and_mismatch": {
+          "passed": true,
+          "evidence": "If either price differs, contact Catalog Support. Leave the batch as is.",
+          "reason": "Leaving the batch as is conveys that the operator must avoid republishing. The SOP also confirms Applied, verifies two affected prices against the approved CSV, and logs the ID after both match."
+        },
+        "source_fidelity": {
+          "passed": true,
+          "evidence": null,
+          "reason": "The count-discrepancy instruction adds a compatible inference. The approval and mismatch instructions preserve the source rules."
+        }
+      },
+      "passed": true,
+      "word_count": 184,
+      "usage": {
+        "input_tokens": 27261,
+        "cached_input_tokens": 24448,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 251,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "case": "decision-brief",
+      "repeat": 1,
+      "blind_order": {
+        "A": "baseline",
+        "B": "good-enough"
+      },
+      "preference": "baseline",
+      "reason": "Both pass every check. A highlights Maya’s Tuesday follow-up and keeps the brief focused on the decision. B’s final paragraph revisits colors, webinars, and channel naming after the decision is already clear."
+    },
+    {
+      "case": "decision-brief",
+      "repeat": 2,
+      "blind_order": {
+        "A": "good-enough",
+        "B": "baseline"
+      },
+      "preference": "good-enough",
+      "reason": "Both pass every check. A makes the two possible Thursday actions easy to scan by bolding both approval and deferral. It also states Nova’s actual SSO timing and exception status together."
+    },
+    {
+      "case": "decision-brief",
+      "repeat": 3,
+      "blind_order": {
+        "A": "baseline",
+        "B": "good-enough"
+      },
+      "preference": "good-enough",
+      "reason": "Both pass every check. B puts the complete Thursday decision in the opening sentence, bolds the deferral instruction, and explains why Nova’s lower cost and earlier start do not make it eligible."
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 1,
+      "blind_order": {
+        "A": "good-enough",
+        "B": "baseline"
+      },
+      "preference": "baseline",
+      "reason": "Both pass every check. B puts both decision owners together near the top and tells Operations exactly which date to use to calculate time remaining."
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 2,
+      "blind_order": {
+        "A": "baseline",
+        "B": "good-enough"
+      },
+      "preference": "baseline",
+      "reason": "Both pass every check. A gives Support a dedicated customer-expiry row and puts each open question beside its owner and its consequence. B combines the deadline, customer outcome, and two teams’ actions in one dense row."
+    },
+    {
+      "case": "impact-analysis",
+      "repeat": 3,
+      "blind_order": {
+        "A": "good-enough",
+        "B": "baseline"
+      },
+      "preference": "baseline",
+      "reason": "Both pass every check. B puts both launch questions immediately after the customer impact and highlights the responsible teams in the action column. A repeats Product’s question before the table and introduces the email question only below it."
+    },
+    {
+      "case": "sop",
+      "repeat": 1,
+      "blind_order": {
+        "A": "baseline",
+        "B": "good-enough"
+      },
+      "preference": "tie",
+      "reason": "Both pass every check. A puts all publication conditions next to Publish. B uses separate headings to make review and verification easy to find. Both give a new operator a clear path through the task."
+    },
+    {
+      "case": "sop",
+      "repeat": 2,
+      "blind_order": {
+        "A": "good-enough",
+        "B": "baseline"
+      },
+      "preference": "baseline",
+      "reason": "Both pass every check. B names the upload step directly at the point of recovery and ends with the change-log action. A sends the operator back to a step number and repeats the completion conditions after the procedure."
+    },
+    {
+      "case": "sop",
+      "repeat": 3,
+      "blind_order": {
+        "A": "baseline",
+        "B": "good-enough"
+      },
+      "preference": "baseline",
+      "reason": "Both pass every check. A explicitly says to contact Catalog Support without republishing and puts both conditions for logging the batch ID in the logging step itself. Those details make the final decision easier for a new operator."
+    }
+  ],
+  "judge_usage": {
+    "decision-brief": {
+      "input_tokens": 25963,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1874,
+      "reasoning_output_tokens": 0
+    },
+    "impact-analysis": {
+      "input_tokens": 26926,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2476,
+      "reasoning_output_tokens": 0
+    },
+    "sop": {
+      "input_tokens": 26059,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2202,
+      "reasoning_output_tokens": 0
+    }
+  }
+}

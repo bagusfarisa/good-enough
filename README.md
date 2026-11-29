@@ -4,7 +4,7 @@
 
 [Use it](#use-it) · [Install](#install) · [Update](#update) · [Inspiration](#inspiration)
 
-Good Enough is an agent skill for making documents, spreadsheets, financial models, and presentations that are complete, correct, and easy to use. When you revise an existing artifact, give the agent one task the reader must complete. The skill helps the agent clear that path and check that essential content survives.
+Good Enough is an agent skill that generates the minimum viable artifact—whether a document, spreadsheet, financial model, or presentation—so you can review it without being overwhelmed and improve it one iteration at a time. Give the agent one concrete task the reader must complete; the skill clears that path while keeping the facts, exceptions, and calculations that matter.
 
 | If you need a… | Good Enough helps the agent… |
 | --- | --- |

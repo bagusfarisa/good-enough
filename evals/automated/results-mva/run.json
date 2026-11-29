@@ -1,0 +1,8 @@
+{
+  "skill_commit": "WORKTREE",
+  "generator": "gpt-6.2-sol",
+  "judge": "gpt-6.2-astra",
+  "reasoning_effort": "low",
+  "repeats": 3,
+  "baseline_skill_commit": "94194674522fb943d8b1e446880630c6bd406b90"
+}
